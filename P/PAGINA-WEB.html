@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECHO CORE | 2026 Advanced Fashion Interface</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;700&family=Outfit:wght@100;400;900&display=swap');
+        
+        :root {
+            --accent: #000;
+            --ai-blue: #00e5ff;
+            --nequi: #7000FF;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #fff;
+            color: #000;
+            cursor: crosshair;
+        }
+
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        /* Estética Cuadrada 2026 */
+        .b-2 { border: 2px solid var(--accent); }
+        .b-r { border-right: 2px solid var(--accent); }
+        .b-b { border-bottom: 2px solid var(--accent); }
+
+        /* AI Visualizers */
+        .ai-grid {
+            background-image: linear-gradient(rgba(0,0,0,0.05) 1px, transparent 1px), 
+                              linear-gradient(90deg, rgba(0,0,0,0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: var(--ai-blue);
+            position: absolute;
+            animation: scan 4s linear infinite;
+            z-index: 10;
+        }
+
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; border-left: 1px solid #000; }
+        ::-webkit-scrollbar-thumb { background: #000; }
+
+        .modal {
+            display: none;
+            backdrop-filter: blur(10px);
+        }
+        .active-modal { display: flex; }
+    </style>
+</head>
+<body class="ai-grid min-h-screen flex flex-col">
+
+    <div class="b-b bg-black text-white p-2 flex justify-between items-center px-6">
+        <div class="flex items-center gap-4">
+            <div class="w-2 h-2 bg-green-500 animate-pulse"></div>
+            <span class="mono text-[9px] uppercase tracking-widest">System Status: Optimal // User Location: Neiva, Colombia</span>
+        </div>
+        <div class="mono text-[9px] uppercase" id="current-time"></div>
+    </div>
+
+    <nav class="b-b flex justify-between items-center p-6 bg-white sticky top-0 z-40">
+        <div class="flex items-center gap-6">
+            <h1 class="text-4xl font-black tracking-tighter uppercase leading-none">Echo<br>Core</h1>
+            <div class="h-10 w-[2px] bg-black"></div>
+            <div class="hidden lg:flex gap-6 mono text-[10px] font-bold uppercase tracking-tighter">
+                <button onclick="filterType('all')" class="hover:underline">Todos</button>
+                <button onclick="filterType('top')" class="hover:underline">Superior</button>
+                <button onclick="filterType('acc')" class="hover:underline">Accesorios</button>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <button onclick="openAI()" class="b-2 px-4 py-2 text-[10px] font-bold uppercase flex items-center gap-2 hover:bg-zinc-100">
+                <span class="text-cyan-500">●</span> Aura AI
+            </button>
+            <button onclick="toggleCart()" class="bg-black text-white px-6 py-2 text-[10px] font-bold uppercase hover:bg-zinc-800 transition">
+                Bolsa [<span id="cart-count">0</span>]
+            </button>
+        </div>
+    </nav>
+
+    <div class="flex flex-col lg:flex-row flex-grow">
+        <main class="flex-grow p-6 lg:p-12">
+            <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-12">
+                </div>
+        </main>
+
+        <aside class="w-full lg:w-[400px] b-l lg:border-l-2 border-black bg-white p-8 space-y-8 overflow-y-auto h-screen sticky top-[80px]">
+            <div>
+                <h3 class="mono text-xs font-bold uppercase border-b border-black pb-2 mb-4">Aura AI Advisor</h3>
+                <div class="b-2 p-4 bg-zinc-50 relative overflow-hidden">
+                    <div class="scanline"></div>
+                    <p class="mono text-[10px] text-gray-600 mb-4 italic">"Analizando tendencias de 2026 basadas en materiales sostenibles..."</p>
+                    <div id="ai-chat" class="space-y-2 h-32 overflow-y-auto text-[10px] mb-4">
+                        <div class="text-blue-600 font-bold">Aura: Bienvenido. ¿Buscas algo para el clima actual de Neiva (29°C)?</div>
+                    </div>
+                    <input type="text" id="ai-input" placeholder="Escribe a la IA..." class="w-full b-2 p-2 text-[10px] mono outline-none focus:bg-white">
+                </div>
+            </div>
+
+            <div>
+                <h3 class="mono text-xs font-bold uppercase border-b border-black pb-2 mb-4">Pagos Verificados 2026</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="b-2 p-4 flex flex-col items-center justify-center grayscale hover:grayscale-0 cursor-help transition">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/f/f3/Logo_Nequi.svg" class="h-6 mb-2">
+                        <span class="mono text-[8px] font-bold uppercase">Nequi Instant</span>
+                    </div>
+                    <div class="b-2 p-4 flex flex-col items-center justify-center grayscale hover:grayscale-0 cursor-help transition">
+                        <div class="flex gap-1 mb-2">
+                            <div class="w-4 h-4 bg-orange-500 rounded-full"></div>
+                            <div class="w-4 h-4 bg-red-500 rounded-full"></div>
+                        </div>
+                        <span class="mono text-[8px] font-bold uppercase">Mastercard ID</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <div id="checkoutModal" class="modal fixed inset-0 z-[100] items-center justify-center p-4">
+        <div class="bg-white b-2 w-full max-w-lg p-8 shadow-[20px_20px_0px_#000]">
+            <h2 class="text-4xl font-black uppercase mb-6 italic tracking-tighter">Procesar Orden</h2>
+            <div id="checkout-list" class="space-y-4 mb-8"></div>
+            <div class="b-t-2 border-black pt-4 flex justify-between items-end mb-8">
+                <span class="mono text-sm font-bold uppercase">Total Neto</span>
+                <span id="final-total" class="text-3xl font-black">$0</span>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <button onclick="confirmPayment('Nequi')" class="bg-[#7000FF] text-white p-4 font-bold uppercase text-[10px] hover:opacity-90">Pagar con Nequi</button>
+                <button onclick="confirmPayment('Crypto')" class="bg-black text-white p-4 font-bold uppercase text-[10px] hover:bg-zinc-800">Criptoactivos (BTC/ETH)</button>
+            </div>
+            <button onclick="closeModal()" class="w-full mt-4 text-[10px] mono uppercase underline">Cancelar</button>
+        </div>
+    </div>
+
+    <script>
+        // 1. DATABASE AVANZADA
+        const inventory = [
+            { id: 101, name: "Caparazón Urbano 01", price: 890000, category: "top", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800" },
+            { id: 102, name: "Óptica Prisma X", price: 450000, category: "acc", img: "https://images.unsplash.com/photo-1508243529287-e21914733111?w=800" },
+            { id: 103, name: "Tejido Bio-Sintético", price: 320000, category: "top", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=800" },
+            { id: 104, name: "Botas de Compresión", price: 1200000, category: "acc", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800" },
+            { id: 105, name: "Manto Térmico AI", price: 760000, category: "top", img: "https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=800" },
+            { id: 106, name: "Reloj Neural Echo", price: 1800000, category: "acc", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800" }
+        ];
+
+        let cart = [];
+
+        // 2. RENDER DINÁMICO
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('product-grid');
+            const items = filter === 'all' ? inventory : inventory.filter(p => p.category === filter);
+            
+            grid.innerHTML = items.map(p => `
+                <div class="bg-white b-2 p-6 group transition-all hover:-translate-y-2 hover:shadow-[10px_10px_0px_#000]">
+                    <div class="relative h-[400px] overflow-hidden b-2 mb-6">
+                        <img src="${p.img}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000">
+                        <div class="absolute top-4 right-4 bg-white b-2 px-2 py-1 mono text-[9px] font-bold">STOCK: OK</div>
+                    </div>
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <p class="mono text-[10px] text-gray-500 uppercase">${p.category} // 2026</p>
+                            <h3 class="text-2xl font-black uppercase tracking-tighter">${p.name}</h3>
+                            <p class="text-lg font-light italic mt-2">$${p.price.toLocaleString()} COP</p>
+                        </div>
+                        <button onclick="addToCart(${p.id})" class="b-2 w-12 h-12 flex items-center justify-center font-bold text-2xl hover:bg-black hover:text-white transition">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 3. LÓGICA DE CARRITO Y CHECKOUT
+        function addToCart(id) {
+            const item = inventory.find(p => p.id === id);
+            cart.push(item);
+            document.getElementById('cart-count').innerText = cart.length;
+            
+            // Animación IA de aviso
+            const chat = document.getElementById('ai-chat');
+            chat.innerHTML += `<div class="animate__animated animate__fadeInLeft"><b>Aura:</b> Has añadido ${item.name}. Excelente elección técnica.</div>`;
+            chat.scrollTop = chat.scrollHeight;
+        }
+
+        function toggleCart() {
+            if(cart.length === 0) return alert("Aura AI: Tu bolsa está vacía.");
+            const modal = document.getElementById('checkoutModal');
+            const list = document.getElementById('checkout-list');
+            const total = document.getElementById('final-total');
+            
+            list.innerHTML = cart.map(item => `
+                <div class="flex justify-between mono text-xs border-b border-zinc-200 pb-2">
+                    <span>${item.name}</span>
+                    <span class="font-bold">$${item.price.toLocaleString()}</span>
+                </div>
+            `).join('');
+            
+            const totalSum = cart.reduce((acc, curr) => acc + curr.price, 0);
+            total.innerText = `$${totalSum.toLocaleString()} COP`;
+            
+            modal.classList.add('active-modal');
+        }
+
+        function confirmPayment(method) {
+            alert(`SISTEMA CORE 2026:\n----------------------\nMétodo: ${method}\nEstado: Procesando Encriptación...\nResultado: ¡Compra Exitosa!`);
+            cart = [];
+            document.getElementById('cart-count').innerText = "0";
+            closeModal();
+        }
+
+        function closeModal() {
+            document.getElementById('checkoutModal').classList.remove('active-modal');
+        }
+
+        // 4. IA INTERACTIVA (SIMULADA)
+        document.getElementById('ai-input').addEventListener('keypress', function (e) {
+            if (e.key === 'ENTER' || e.keyCode === 13) {
+                const val = this.value.toLowerCase();
+                const chat = document.getElementById('ai-chat');
+                chat.innerHTML += `<div class="text-right italic text-gray-400">Tú: ${this.value}</div>`;
+                
+                let resp = "No entiendo ese parámetro, pero te sugiero ver la nueva colección.";
+                if(val.includes("hola")) resp = "Conexión establecida. Soy Aura. ¿Quieres ver lo más exclusivo?";
+                if(val.includes("nequi")) resp = "Nequi está habilitado como protocolo de pago prioritario en Colombia.";
+                if(val.includes("descuento")) resp = "Solo para usuarios con Token Echo verificado.";
+
+                setTimeout(() => {
+                    chat.innerHTML += `<div class="text-blue-600 font-bold">Aura: ${resp}</div>`;
+                    chat.scrollTop = chat.scrollHeight;
+                }, 600);
+                this.value = '';
+            }
+        });
+
+        // 5. UTILIDADES
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('current-time').innerText = now.toLocaleString();
+        }
+
+        function filterType(type) {
+            renderProducts(type);
+        }
+
+        setInterval(updateTime, 1000);
+        renderProducts();
+        updateTime();
+    </script>
+</body>
+</html>
